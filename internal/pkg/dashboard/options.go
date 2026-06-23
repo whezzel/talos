@@ -12,6 +12,7 @@ import (
 type options struct {
 	interval      time.Duration
 	allowExitKeys bool
+	enableMouse   bool
 	screens       []Screen
 	nodes         []string
 }
@@ -20,6 +21,7 @@ func defaultOptions() *options {
 	return &options{
 		interval:      5 * time.Second,
 		allowExitKeys: true,
+		enableMouse:   true,
 		screens: []Screen{
 			ScreenSummary,
 			ScreenMonitor,
@@ -43,6 +45,13 @@ func WithInterval(interval time.Duration) Option {
 func WithAllowExitKeys(allowExitKeys bool) Option {
 	return func(o *options) {
 		o.allowExitKeys = allowExitKeys
+	}
+}
+
+// WithEnableMouse sets whether the dashboard should enable mouse support.
+func WithEnableMouse(enableMouse bool) Option {
+	return func(o *options) {
+		o.enableMouse = enableMouse
 	}
 }
 

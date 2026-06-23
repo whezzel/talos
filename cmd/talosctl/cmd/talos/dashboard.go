@@ -14,6 +14,7 @@ import (
 
 var dashboardCmdFlags struct {
 	interval time.Duration
+	disableMouse bool
 }
 
 // dashboardCmd represents the monitor command.
@@ -54,6 +55,7 @@ Keyboard shortcuts:
 			dashboard.WithInterval(dashboardCmdFlags.interval),
 			dashboard.WithScreens(dashboard.ScreenSummary, dashboard.ScreenMonitor, dashboard.ScreenResourceExplorer),
 			dashboard.WithAllowExitKeys(true),
+			dashboard.WithEnableMouse(!dashboardCmdFlags.disableMouse),
 			dashboard.WithNodes(clientFactory.Nodes()...),
 		)
 	},
@@ -61,5 +63,6 @@ Keyboard shortcuts:
 
 func init() {
 	dashboardCmd.Flags().DurationVarP(&dashboardCmdFlags.interval, "update-interval", "d", 3*time.Second, "interval between updates")
+	dashboardCmd.Flags().BoolVar(&dashboardCmdFlags.disableMouse, "disable-mouse", false, "disable mouse support")
 	addCommand(dashboardCmd)
 }

@@ -154,7 +154,7 @@ func buildDashboard(ctx context.Context, cli *client.Client, opts ...Option) (*D
 
 	dashboard.pages = tview.NewPages().AddPage(pageMain, dashboard.mainGrid, true, true)
 
-	dashboard.app.EnableMouse(true)
+	dashboard.app.EnableMouse(options.enableMouse)
 	dashboard.app.SetRoot(dashboard.pages, true).SetFocus(dashboard.pages)
 
 	header := components.NewHeader()

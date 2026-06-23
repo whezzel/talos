@@ -1359,6 +1359,7 @@ talosctl dashboard [flags]
 ```
   -c, --cluster string             cluster to connect to if a proxy endpoint is used
       --context string             context to be used in command
+      --disable-mouse              disable mouse support
   -e, --endpoints strings          override default endpoints in Talos configuration
   -h, --help                       help for dashboard
   -n, --nodes strings              target the specified nodes
